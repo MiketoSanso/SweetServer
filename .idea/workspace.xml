@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="fc48f436-8e61-4b71-9072-c68dd1d5a54c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/features/products/presentation/ProductHandlers.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tech/scripts/starter.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/Dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fastapi_deps.py" beforeDir="false" afterPath="$PROJECT_DIR$/fastapi_deps.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/_main_window/application/interfaces/IMainWindow.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/branches/presentation/BranchHandlers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/branches/presentation/BranchHandlers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/ingredients/presentation/IngredientHandlers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/ingredients/presentation/IngredientHandlers.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+    <option name="showMembers" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Batch.setup.executor": "Run",
+    "Batch.starter.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.Python tests in test_add_branch_usecase.py.executor": "Run",
+    "Python.BranchResponse.executor": "Run",
+    "Python.Handlers.executor": "Run",
+    "Python.ProjectReader.executor": "Run",
+    "Python._generate_schema.executor": "Run",
+    "Python.main.executor": "Debug",
+    "Python.menu.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "git-widget-placeholder": "develop",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "D:/Repositories/Python/SweetBase/Server/src/features/products",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+  },
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "PLAIN_TEXT"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Repositories\Python\SweetBase\Server\src\features\products" />
+      <recent name="D:\Repositories\Python\SweetBase\Server" />
+      <recent name="D:\Repositories\Python\SweetBase\Server\src\features\reports" />
+      <recent name="G:\Мой диск\ServerSweetBase\Application\DTOs\Schemas" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Repositories\Python\SweetBase\Server\src\features\transactions\infrastructure" />
+      <recent name="D:\Repositories\Python\SweetBase\Server\src\features\products\infrastructure" />
+      <recent name="D:\Repositories\Python\SweetBase\Server\src\features\ingredients\infrastructure" />
+      <recent name="D:\Repositories\Python\SweetBase\Server\src\features\branches\infrastructure" />
+      <recent name="D:\Repositories\Python\SweetBase\Server\src\features\transactions\presentation" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-7e47963ff851-f0eec537fc84-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.23892.515" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="fc48f436-8e61-4b71-9072-c68dd1d5a54c" name="Changes" comment="" />
+      <created>1771398129630</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1771398129630</updated>
+    </task>
+    <servers />
+  </component>
+</project>

@@ -43,17 +43,17 @@ class Dependencies:
         self.add_branch_usecase = AddBranchUseCase(self.branches_repo)
         self.get_branches_usecase = GetBranchesUseCase(self.branches_repo)
 
-        self.add_product_usecase = AddProductUseCase(self.products_repo, self.ingredients_repo)
-        self.get_product_by_id_usecase = GetProductByIdUseCase(self.products_repo)
-        self.get_products_data_for_catalog_usecase = GetProductsDataForCatalogUseCase(self.products_repo, self.stock_items_repo)
-        self.get_products_usecase = GetProductsUseCase(self.products_repo)
-        self.get_stock_items_usecase = GetStockItemsUseCase(self.stock_items_repo, self.branches_repo)
-
         self.add_ingredient_usecase = AddIngredientUseCase(self.ingredients_repo)
         self.get_ingredients_usecase = GetIngredientsUseCase(self.ingredients_repo)
         self.delete_ingredient_usecase = DeleteIngredientUseCase(self.ingredients_repo)
         self.edit_ingredient_usecase = EditIngredientUseCase(self.ingredients_repo)
         self.get_data_ingredient_by_id_usecase = GetIngredientByIDUseCase(self.ingredients_repo)
+
+        self.add_product_usecase = AddProductUseCase(self.products_repo, self.ingredients_repo)
+        self.get_product_by_id_usecase = GetProductByIdUseCase(self.products_repo)
+        self.get_products_data_for_catalog_usecase = GetProductsDataForCatalogUseCase(self.products_repo, self.stock_items_repo)
+        self.get_products_usecase = GetProductsUseCase(self.products_repo)
+        self.get_stock_items_usecase = GetStockItemsUseCase(self.stock_items_repo, self.branches_repo)
 
         self.get_transactions_info_usecase = GetTransactionsInfoUseCase(self.transactions_repo)
         self.get_transactions_by_filters_usecase = GetTransactionsByFiltersUseCase(
@@ -74,24 +74,3 @@ class Dependencies:
             self.products_repo
         )
         self.get_warehouses_usecase = GetWarehousesUseCase(self.branches_repo)
-
-    def get_add_branch_usecase(self) -> AddBranchUseCase:
-        return self.add_branch_usecase
-
-    def get_branches_usecase(self) -> GetBranchesUseCase:
-        return self.get_branches_usecase
-
-    def get_add_ingredient_usecase(self) -> AddIngredientUseCase:
-        return self.add_ingredient_usecase
-
-    def get_ingredients_usecase(self) -> GetIngredientsUseCase:
-        return self.get_ingredients_usecase
-
-    def get_delete_ingredient_usecase(self) -> DeleteIngredientUseCase:
-        return self.delete_ingredient_usecase
-
-    def get_edit_ingredient_usecase(self) -> EditIngredientUseCase:
-        return self.edit_ingredient_usecase
-
-    def get_data_ingredient_by_id_usecase(self) -> GetIngredientByIDUseCase:
-        return self.get_data_ingredient_by_id_usecase
