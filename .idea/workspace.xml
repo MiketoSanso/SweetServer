@@ -5,13 +5,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fc48f436-8e61-4b71-9072-c68dd1d5a54c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/features/products/presentation/ProductHandlers.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tech/scripts/starter.bat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/SweetServer.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/stock_info/presentation/StockItemHandlers.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/transactions/presentation/TransactionHandlers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/Dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/app.db" beforeDir="false" afterPath="$PROJECT_DIR$/data/app.db" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/fastapi_deps.py" beforeDir="false" afterPath="$PROJECT_DIR$/fastapi_deps.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/features/_main_window/application/interfaces/IMainWindow.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/features/branches/presentation/BranchHandlers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/branches/presentation/BranchHandlers.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/features/ingredients/presentation/IngredientHandlers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/ingredients/presentation/IngredientHandlers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/products/presentation/ProductHandlers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/products/presentation/ProductHandlers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/reports/application/usecases/GetTransactionsInfoUseCase.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/reports/application/usecases/GetTransactionsInfoUseCase.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/application/Interfaces/IABCWidget.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/infrastructure/repositories/TransactionsRepository.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/infrastructure/repositories/TransactionsRepository.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/tests/conftest.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/tests/conftest.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/tests/integration/conftest.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/tests/integration/conftest.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/tests/integration/reports/test_get_transactions_info_usecase.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/tests/integration/reports/test_get_transactions_info_usecase.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tech/scripts/starter.bat" beforeDir="false" afterPath="$PROJECT_DIR$/tech/scripts/starter.bat" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,6 +34,10 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 1
+}]]></component>
+  <component name="ProjectId" id="3COF1cHJgbJphGClVTJ6wD1qYZE" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -32,17 +49,22 @@
     "Batch.starter.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python tests.Python tests in test_add_branch_usecase.py.executor": "Run",
+    "Python tests.pytest in test_get_transactions_info_usecase.py.executor": "Run",
     "Python.BranchResponse.executor": "Run",
     "Python.Handlers.executor": "Run",
     "Python.ProjectReader.executor": "Run",
+    "Python.TransactionsRepository.executor": "Run",
     "Python._generate_schema.executor": "Run",
-    "Python.main.executor": "Debug",
+    "Python.conftest.executor": "Run",
+    "Python.main.executor": "Run",
     "Python.menu.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "develop",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "D:/Repositories/Python/SweetBase/Server/src/features/products",
+    "last_opened_file_path": "C:/Miketo/Repositories/PYTHON_Projects/SweetServer/src/features/transactions",
     "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   },
   "keyToStringList": {
@@ -53,17 +75,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Miketo\Repositories\PYTHON_Projects\SweetServer\src\features\transactions" />
+      <recent name="C:\Miketo\Repositories\PYTHON_Projects\SweetServer\src\features\reports" />
       <recent name="D:\Repositories\Python\SweetBase\Server\src\features\products" />
       <recent name="D:\Repositories\Python\SweetBase\Server" />
       <recent name="D:\Repositories\Python\SweetBase\Server\src\features\reports" />
-      <recent name="G:\Мой диск\ServerSweetBase\Application\DTOs\Schemas" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Miketo\Repositories\PYTHON_Projects\SweetServer\src\features\stock_info\presentation" />
+      <recent name="C:\Miketo\Repositories\PYTHON_Projects\SweetServer\src\features\stock_info" />
       <recent name="D:\Repositories\Python\SweetBase\Server\src\features\transactions\infrastructure" />
       <recent name="D:\Repositories\Python\SweetBase\Server\src\features\products\infrastructure" />
       <recent name="D:\Repositories\Python\SweetBase\Server\src\features\ingredients\infrastructure" />
-      <recent name="D:\Repositories\Python\SweetBase\Server\src\features\branches\infrastructure" />
-      <recent name="D:\Repositories\Python\SweetBase\Server\src\features\transactions\presentation" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -82,5 +105,8 @@
       <updated>1771398129630</updated>
     </task>
     <servers />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.bat" />
   </component>
 </project>

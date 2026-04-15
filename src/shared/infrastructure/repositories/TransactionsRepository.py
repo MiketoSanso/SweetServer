@@ -32,12 +32,12 @@ class TransactionsRepository(ITransactionsRepository):
     def get_transactions_info(self, session=None) -> TransactionsInfoDTO:
         in_count = (
             session.query(TransactionORM)
-            .filter(TransactionORM.is_arrival is True)
+            .filter(TransactionORM.is_arrival == True)
             .count()
         )
         out_count = (
             session.query(TransactionORM)
-            .filter(TransactionORM.is_arrival is False)
+            .filter(TransactionORM.is_arrival == False)
             .count()
         )
 

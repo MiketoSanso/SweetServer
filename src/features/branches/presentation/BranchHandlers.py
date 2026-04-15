@@ -11,7 +11,7 @@ from src.shared.application.dtos.ProcessDTO import ProcessDTO
 router = APIRouter()
 
 
-@router.post("/branches/add", response_model=ProcessDTO)
+@router.post("/branches", response_model=ProcessDTO)
 def add(
     branch_data: BranchCreateDTO,
     usecase: AddBranchUseCase = Depends(fastapi_deps.get_add_branch_usecase),
@@ -29,7 +29,7 @@ def add(
 #    return result
 
 
-@router.get("/branches/get_all", response_model=ProcessDTO)
+@router.get("/branches", response_model=ProcessDTO)
 def get_all(usecase: GetBranchesUseCase = Depends(fastapi_deps.get_branches_usecase)):
     result = usecase.execute()
     return result

@@ -14,16 +14,6 @@ from src.shared.infrastructure.Base import Base
 from src.shared.infrastructure.Database import Database
 
 
-@pytest.fixture(scope="session")
-def qapp():
-    from PySide6.QtWidgets import QApplication
-
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication(sys.argv)
-    yield app
-
-
 @pytest.fixture
 def temp_db():
     with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
@@ -43,7 +33,7 @@ def temp_db():
 
 
 @pytest.fixture
-def dependencies(temp_db, qapp):  # 👈 qapp нужен для Qt
+def dependencies(temp_db):
     from Dependencies import Dependencies
 
     original_env = os.environ.get("PROJECT_ROOT")
@@ -66,10 +56,3 @@ def dependencies(temp_db, qapp):  # 👈 qapp нужен для Qt
     else:
         del os.environ["PROJECT_ROOT"]
 
-
-@pytest.fixture
-def main_window(qapp, dependencies):
-    window = dependencies.main_window
-    window.show()
-    yield window
-    window.close()

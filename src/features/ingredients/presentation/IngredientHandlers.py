@@ -21,7 +21,7 @@ from src.shared.application.dtos.ProcessDTO import ProcessDTO
 router = APIRouter()
 
 
-@router.post("/ingredients/add", response_model=ProcessDTO)
+@router.post("/ingredients", response_model=ProcessDTO)
 def add(
     ingredient_data: IngredientCreateDTO,
     usecase: AddIngredientUseCase = Depends(fastapi_deps.get_add_ingredient_usecase),
@@ -30,7 +30,7 @@ def add(
     return result
 
 
-@router.post("/ingredients/delete", response_model=ProcessDTO)
+@router.delete("/ingredients/{id}", response_model=ProcessDTO)
 def delete(
     id: int,
     usecase: DeleteIngredientUseCase = Depends(
@@ -41,18 +41,19 @@ def delete(
     return result
 
 
-@router.post("/ingredients/edit_by_id")
+@router.put("/ingredients/{id}")
 def edit_by_id(
     id: int,
+    ingredient_data: IngredientCreateDTO,
     usecase: DeleteIngredientUseCase = Depends(
         fastapi_deps.get_edit_ingredient_usecase
     ),
 ):
-    result = usecase.execute(id)
+    result = usecase.execute(id, ingredient_data)
     return result
 
 
-@router.get("/ingredients/get_all", response_model=ProcessDTO)
+@router.get("/ingredients", response_model=ProcessDTO)
 def get_all(
     usecase: GetIngredientsUseCase = Depends(fastapi_deps.get_ingredients_usecase),
 ):
@@ -60,7 +61,7 @@ def get_all(
     return result
 
 
-@router.get("/ingredients/get_by_id", response_model=ProcessDTO)
+@router.get("/ingredients/{id}", response_model=ProcessDTO)
 def get_by_id(
     id: int,
     usecase: GetIngredientByIDUseCase = Depends(

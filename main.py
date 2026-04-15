@@ -7,6 +7,9 @@ from fastapi import FastAPI
 
 from src.features.branches.presentation import BranchHandlers
 from src.features.ingredients.presentation import IngredientHandlers
+from src.features.products.presentation import ProductHandlers
+from src.features.stock_info.presentation import StockItemHandlers
+from src.features.transactions.presentation import TransactionHandlers
 
 os.environ['PROJECT_ROOT'] = str(Path(__file__).parent)
 
@@ -24,3 +27,6 @@ app = FastAPI(
 
 app.include_router(BranchHandlers.router)
 app.include_router(IngredientHandlers.router)
+app.include_router(ProductHandlers.router)
+app.include_router(TransactionHandlers.router)
+app.include_router(StockItemHandlers.router)

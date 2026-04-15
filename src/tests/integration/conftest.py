@@ -17,7 +17,7 @@ from src.features.transactions.domain.entities.Transaction import Transaction
 
 
 @pytest.fixture
-def create_branches(dependencies: Dependencies):
+def create_branches(dependencies):
     def _create(count: int) -> list[int]:
         created_ids = []
         for i in range(count):
@@ -30,7 +30,7 @@ def create_branches(dependencies: Dependencies):
 
 
 @pytest.fixture
-def create_ingredients(dependencies: Dependencies):
+def create_ingredients(dependencies):
     def _create(count: int) -> bool:
         for i in range(count):
             ingredient = Ingredient(
@@ -47,7 +47,7 @@ def create_ingredients(dependencies: Dependencies):
 
 
 @pytest.fixture
-def create_products(dependencies: Dependencies, create_ingredients):
+def create_products(dependencies, create_ingredients):
     def _create(count: int) -> bool:
         create_ingredients(3)
         for i in range(count):
@@ -67,7 +67,7 @@ def create_products(dependencies: Dependencies, create_ingredients):
 
 
 @pytest.fixture
-def setup_initial_stock(dependencies: Dependencies, create_products, create_branches):
+def setup_initial_stock(dependencies, create_products, create_branches):
     def _create(count: int) -> bool:
         create_products(count)
         create_branches(1)
@@ -81,7 +81,7 @@ def setup_initial_stock(dependencies: Dependencies, create_products, create_bran
 
 
 @pytest.fixture
-def create_transaction(dependencies: Dependencies, setup_initial_stock):
+def create_transaction(dependencies, setup_initial_stock):
     def _create(
         is_arrival: bool = True,
         branch_id: int = 1,
@@ -107,6 +107,7 @@ def create_transaction(dependencies: Dependencies, setup_initial_stock):
             user_note=user_note,
         )
         dependencies.transactions_repo.log_transaction(transaction)
+
         return True
 
     return _create

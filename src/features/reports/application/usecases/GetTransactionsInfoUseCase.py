@@ -14,9 +14,7 @@ class GetTransactionsInfoUseCase:
 
     @usecase_func
     def execute(self) -> ProcessDTO:
-        transactions_info: TransactionsInfoDTO = (
-            self.transactions_repo.get_transactions_info()
-        )
+        transactions_info: TransactionsInfoDTO = self.transactions_repo.get_transactions_info()
 
         return ProcessDTO(
             status=True,

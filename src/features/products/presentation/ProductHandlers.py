@@ -8,6 +8,7 @@ from src.features.products.application.usecases.AddProductUseCase import (
 from src.features.products.application.usecases.GetProductByIdUseCase import (
     GetProductByIdUseCase,
 )
+from src.features.products.application.usecases.GetProductsDataForCatalogUseCase import GetProductsDataForCatalogUseCase
 from src.features.products.application.usecases.GetProductsUseCase import (
     GetProductsUseCase,
 )
@@ -19,7 +20,7 @@ from src.shared.application.dtos.ProcessDTO import ProcessDTO
 router = APIRouter()
 
 
-@router.post("/products/", response_model=ProcessDTO)
+@router.post("/products", response_model=ProcessDTO)
 def add(
     product_data: ProductCreateDTO,
     usecase: AddProductUseCase = Depends(fastapi_deps.get_add_product_usecase),
@@ -41,9 +42,10 @@ def add(
 @router.put("/products/{id}", response_model=ProcessDTO)
 def edit_by_id(
     id: int,
+    product_data: ProductCreateDTO,
     usecase: GetProductByIdUseCase = Depends(fastapi_deps.get_product_by_id_usecase),
 ):
-    result = usecase.execute()
+    result = usecase.execute(id, product_data)
     return result
 
 
@@ -63,6 +65,10 @@ def get_stock_items(
     result = usecase.execute(product_id)
     return result
 
-
-# def get_products_data_for_catalog_usecase() -> GetProductsDataForCatalogUseCase:
-#    return dependencies.get_products_data_for_catalog_usecase
+@router.get("/products/stock_items/{product_id}", response_model=ProcessDTO)
+def get_stock_items(
+    product_id: int,
+    usecase: GetProductsDataForCatalogUseCase = Depends(fastapi_deps.get_products_data_for_catalog_usecase),
+):
+    result = usecase.execute(product_id)
+    return result

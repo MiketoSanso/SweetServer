@@ -11,6 +11,11 @@ from src.features.products.application.usecases.GetProductByIdUseCase import Get
 from src.features.products.application.usecases.GetProductsDataForCatalogUseCase import GetProductsDataForCatalogUseCase
 from src.features.products.application.usecases.GetProductsUseCase import GetProductsUseCase
 from src.features.products.application.usecases.GetStockItemsUseCase import GetStockItemsUseCase
+from src.features.reports.application.usecases.GetTransactionsByFiltersUseCase import GetTransactionsByFiltersUseCase
+from src.features.reports.application.usecases.GetTransactionsInfoUseCase import GetTransactionsInfoUseCase
+from src.features.stock_info.application.usecases.LoadStockItemsUseCase import LoadStockItemsUseCase
+from src.features.transactions.application.usecases.AddTransactionUseCase import AddTransactionUseCase
+from src.features.transactions.application.usecases.GetWarehousesUseCase import GetWarehousesUseCase
 
 dependencies = Dependencies()
 
@@ -51,3 +56,19 @@ def get_stock_items_usecase() -> GetStockItemsUseCase:
 
 def get_products_data_for_catalog_usecase() -> GetProductsDataForCatalogUseCase:
     return dependencies.get_products_data_for_catalog_usecase
+
+def get_add_transaction_usecase() -> AddTransactionUseCase:
+    return dependencies.add_transaction_usecase
+
+def get_transactions_info_usecase() -> GetTransactionsInfoUseCase:
+    return dependencies.get_transactions_info_usecase
+
+def get_transactions_by_filters_usecase() -> GetTransactionsByFiltersUseCase:
+    return dependencies.get_transactions_by_filters_usecase
+
+
+def get_load_stock_items_usecase() -> LoadStockItemsUseCase:
+    return dependencies.load_stock_items_usecase
+
+def get_warehouses_usecase() -> GetWarehousesUseCase:
+    return dependencies.get_warehouses_usecase

@@ -60,6 +60,12 @@ class Dependencies:
             self.transactions_repo,
             self.branches_repo
         )
+        self.add_transaction_usecase = AddTransactionUseCase(
+            self.transactions_repo,
+            self.stock_items_repo,
+            self.branches_repo,
+            self.products_repo
+        )
 
         self.load_stock_items_usecase = LoadStockItemsUseCase(
             self.stock_items_repo,
@@ -67,10 +73,4 @@ class Dependencies:
             self.ingredients_repo
         )
 
-        self.add_transaction_usecase = AddTransactionUseCase(
-            self.transactions_repo,
-            self.stock_items_repo,
-            self.branches_repo,
-            self.products_repo
-        )
         self.get_warehouses_usecase = GetWarehousesUseCase(self.branches_repo)
