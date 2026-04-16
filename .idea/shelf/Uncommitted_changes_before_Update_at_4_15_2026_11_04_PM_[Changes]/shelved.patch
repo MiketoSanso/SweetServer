@@ -1,0 +1,79 @@
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"fc48f436-8e61-4b71-9072-c68dd1d5a54c\" name=\"Changes\" comment=\"\">\r\n      <change afterPath=\"$PROJECT_DIR$/src/features/products/presentation/ProductHandlers.py\" afterDir=\"false\" />\r\n      <change afterPath=\"$PROJECT_DIR$/tech/scripts/starter.bat\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/Dependencies.py\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/Dependencies.py\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/fastapi_deps.py\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/fastapi_deps.py\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/features/_main_window/application/interfaces/IMainWindow.py\" beforeDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/features/branches/presentation/BranchHandlers.py\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/features/branches/presentation/BranchHandlers.py\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/features/ingredients/presentation/IngredientHandlers.py\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/features/ingredients/presentation/IngredientHandlers.py\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n    <option name=\"showMembers\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\"><![CDATA[{\r\n  \"keyToString\": {\r\n    \"Batch.setup.executor\": \"Run\",\r\n    \"Batch.starter.executor\": \"Run\",\r\n    \"ModuleVcsDetector.initialDetectionPerformed\": \"true\",\r\n    \"Python tests.Python tests in test_add_branch_usecase.py.executor\": \"Run\",\r\n    \"Python.BranchResponse.executor\": \"Run\",\r\n    \"Python.Handlers.executor\": \"Run\",\r\n    \"Python.ProjectReader.executor\": \"Run\",\r\n    \"Python._generate_schema.executor\": \"Run\",\r\n    \"Python.main.executor\": \"Debug\",\r\n    \"Python.menu.executor\": \"Run\",\r\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\r\n    \"RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252\": \"true\",\r\n    \"git-widget-placeholder\": \"develop\",\r\n    \"ignore.virus.scanning.warn.message\": \"true\",\r\n    \"last_opened_file_path\": \"D:/Repositories/Python/SweetBase/Server/src/features/products\",\r\n    \"settings.editor.selected.configurable\": \"com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable\"\r\n  },\r\n  \"keyToStringList\": {\r\n    \"com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File\": [\r\n      \"PLAIN_TEXT\"\r\n    ]\r\n  }\r\n}]]></component>\r\n  <component name=\"RecentsManager\">\r\n    <key name=\"CopyFile.RECENT_KEYS\">\r\n      <recent name=\"D:\\Repositories\\Python\\SweetBase\\Server\\src\\features\\products\" />\r\n      <recent name=\"D:\\Repositories\\Python\\SweetBase\\Server\" />\r\n      <recent name=\"D:\\Repositories\\Python\\SweetBase\\Server\\src\\features\\reports\" />\r\n      <recent name=\"G:\\Мой диск\\ServerSweetBase\\Application\\DTOs\\Schemas\" />\r\n    </key>\r\n    <key name=\"MoveFile.RECENT_KEYS\">\r\n      <recent name=\"D:\\Repositories\\Python\\SweetBase\\Server\\src\\features\\transactions\\infrastructure\" />\r\n      <recent name=\"D:\\Repositories\\Python\\SweetBase\\Server\\src\\features\\products\\infrastructure\" />\r\n      <recent name=\"D:\\Repositories\\Python\\SweetBase\\Server\\src\\features\\ingredients\\infrastructure\" />\r\n      <recent name=\"D:\\Repositories\\Python\\SweetBase\\Server\\src\\features\\branches\\infrastructure\" />\r\n      <recent name=\"D:\\Repositories\\Python\\SweetBase\\Server\\src\\features\\transactions\\presentation\" />\r\n    </key>\r\n  </component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-python-sdk-7e47963ff851-f0eec537fc84-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.23892.515\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"fc48f436-8e61-4b71-9072-c68dd1d5a54c\" name=\"Changes\" comment=\"\" />\r\n      <created>1771398129630</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1771398129630</updated>\r\n    </task>\r\n    <servers />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 6e6962d993fdc6d31b760f2f1df460cc0f9d23d1)
++++ b/.idea/workspace.xml	(date 1776283460893)
+@@ -4,14 +4,8 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="fc48f436-8e61-4b71-9072-c68dd1d5a54c" name="Changes" comment="">
+-      <change afterPath="$PROJECT_DIR$/src/features/products/presentation/ProductHandlers.py" afterDir="false" />
+-      <change afterPath="$PROJECT_DIR$/tech/scripts/starter.bat" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/Dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/Dependencies.py" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/fastapi_deps.py" beforeDir="false" afterPath="$PROJECT_DIR$/fastapi_deps.py" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/features/_main_window/application/interfaces/IMainWindow.py" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/features/branches/presentation/BranchHandlers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/branches/presentation/BranchHandlers.py" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/features/ingredients/presentation/IngredientHandlers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/ingredients/presentation/IngredientHandlers.py" afterDir="false" />
++    <list default="true" id="fc48f436-8e61-4b71-9072-c68dd1d5a54c" name="Changes" comment="small changes in handlers">
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -21,6 +15,11 @@
+   <component name="Git.Settings">
+     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+   </component>
++  <component name="ProjectColorInfo"><![CDATA[{
++  "customColor": "",
++  "associatedIndex": 3
++}]]></component>
++  <component name="ProjectId" id="3CPN9LJSWvYKzBRMH6BtoHMqWBJ" />
+   <component name="ProjectViewState">
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+@@ -40,6 +39,7 @@
+     "Python.menu.executor": "Run",
+     "RunOnceActivity.ShowReadmeOnStart": "true",
+     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
++    "RunOnceActivity.git.unshallow": "true",
+     "git-widget-placeholder": "develop",
+     "ignore.virus.scanning.warn.message": "true",
+     "last_opened_file_path": "D:/Repositories/Python/SweetBase/Server/src/features/products",
+@@ -81,6 +81,30 @@
+       <option name="presentableId" value="Default" />
+       <updated>1771398129630</updated>
+     </task>
++    <task id="LOCAL-00001" summary="small changes in handlers">
++      <option name="closed" value="true" />
++      <created>1776242401187</created>
++      <option name="number" value="00001" />
++      <option name="presentableId" value="LOCAL-00001" />
++      <option name="project" value="LOCAL" />
++      <updated>1776242401187</updated>
++    </task>
++    <option name="localTasksCounter" value="2" />
+     <servers />
+   </component>
++  <component name="VcsManagerConfiguration">
++    <MESSAGE value="small changes in handlers" />
++    <option name="LAST_COMMIT_MESSAGE" value="small changes in handlers" />
++  </component>
++  <component name="XDebuggerManager">
++    <breakpoint-manager>
++      <breakpoints>
++        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
++          <url>file://$PROJECT_DIR$/src/features/products/presentation/ProductHandlers.py</url>
++          <line>67</line>
++          <option name="timeStamp" value="1" />
++        </line-breakpoint>
++      </breakpoints>
++    </breakpoint-manager>
++  </component>
+ </project>
+\ No newline at end of file

@@ -25,6 +25,9 @@ def get_add_branch_usecase() -> AddBranchUseCase:
 def get_branches_usecase() -> GetBranchesUseCase:
     return dependencies.get_branches_usecase
 
+def get_warehouses_usecase() -> GetWarehousesUseCase:
+    return dependencies.get_warehouses_usecase
+
 
 def get_add_ingredient_usecase() -> AddIngredientUseCase:
     return dependencies.add_ingredient_usecase
@@ -69,6 +72,3 @@ def get_transactions_by_filters_usecase() -> GetTransactionsByFiltersUseCase:
 
 def get_load_stock_items_usecase() -> LoadStockItemsUseCase:
     return dependencies.load_stock_items_usecase
-
-def get_warehouses_usecase() -> GetWarehousesUseCase:
-    return dependencies.get_warehouses_usecase

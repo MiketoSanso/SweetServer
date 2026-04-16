@@ -1,8 +1,8 @@
 ================================================================================
 СБОРКА ВСЕХ ФАЙЛОВ ПРОЕКТА
 Директория: D:\Repositories\Python\SweetBase\Server
-Всего файлов: 108
-Дата создания: 2026-04-15 10:42:12.660356
+Всего файлов: 109
+Дата создания: 2026-04-16 01:44:16.422366
 ================================================================================
 
 СТАТИСТИКА ПО КАТЕГОРИЯМ:
@@ -10,7 +10,7 @@
   CONFIG: 1 файлов
   DOCS: 2 файлов
   OTHER: 2 файлов
-  PYTHON: 100 файлов
+  PYTHON: 101 файлов
   SCRIPTS: 2 файлов
   YAML: 1 файлов
 
@@ -386,7 +386,7 @@ def downgrade() -> None:
 ████████████████████████████████████████████████████████████████████████████████
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 1/100: Dependencies.py
+Файл 1/101: Dependencies.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\Dependencies.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -435,22 +435,28 @@ class Dependencies:
         self.add_branch_usecase = AddBranchUseCase(self.branches_repo)
         self.get_branches_usecase = GetBranchesUseCase(self.branches_repo)
 
-        self.add_product_usecase = AddProductUseCase(self.products_repo, self.ingredients_repo)
-        self.get_product_by_id_usecase = GetProductByIdUseCase(self.products_repo)
-        self.get_products_data_for_catalog_usecase = GetProductsDataForCatalogUseCase(self.products_repo, self.stock_items_repo)
-        self.get_products_usecase = GetProductsUseCase(self.products_repo)
-        self.get_stock_items_usecase = GetStockItemsUseCase(self.stock_items_repo, self.branches_repo)
-
         self.add_ingredient_usecase = AddIngredientUseCase(self.ingredients_repo)
         self.get_ingredients_usecase = GetIngredientsUseCase(self.ingredients_repo)
         self.delete_ingredient_usecase = DeleteIngredientUseCase(self.ingredients_repo)
         self.edit_ingredient_usecase = EditIngredientUseCase(self.ingredients_repo)
         self.get_data_ingredient_by_id_usecase = GetIngredientByIDUseCase(self.ingredients_repo)
 
+        self.add_product_usecase = AddProductUseCase(self.products_repo, self.ingredients_repo)
+        self.get_product_by_id_usecase = GetProductByIdUseCase(self.products_repo)
+        self.get_products_data_for_catalog_usecase = GetProductsDataForCatalogUseCase(self.products_repo, self.stock_items_repo)
+        self.get_products_usecase = GetProductsUseCase(self.products_repo)
+        self.get_stock_items_usecase = GetStockItemsUseCase(self.stock_items_repo, self.branches_repo)
+
         self.get_transactions_info_usecase = GetTransactionsInfoUseCase(self.transactions_repo)
         self.get_transactions_by_filters_usecase = GetTransactionsByFiltersUseCase(
             self.transactions_repo,
             self.branches_repo
+        )
+        self.add_transaction_usecase = AddTransactionUseCase(
+            self.transactions_repo,
+            self.stock_items_repo,
+            self.branches_repo,
+            self.products_repo
         )
 
         self.load_stock_items_usecase = LoadStockItemsUseCase(
@@ -459,42 +465,14 @@ class Dependencies:
             self.ingredients_repo
         )
 
-        self.add_transaction_usecase = AddTransactionUseCase(
-            self.transactions_repo,
-            self.stock_items_repo,
-            self.branches_repo,
-            self.products_repo
-        )
         self.get_warehouses_usecase = GetWarehousesUseCase(self.branches_repo)
-
-    def get_add_branch_usecase(self) -> AddBranchUseCase:
-        return self.add_branch_usecase
-
-    def get_branches_usecase(self) -> GetBranchesUseCase:
-        return self.get_branches_usecase
-
-    def get_add_ingredient_usecase(self) -> AddIngredientUseCase:
-        return self.add_ingredient_usecase
-
-    def get_ingredients_usecase(self) -> GetIngredientsUseCase:
-        return self.get_ingredients_usecase
-
-    def get_delete_ingredient_usecase(self) -> DeleteIngredientUseCase:
-        return self.delete_ingredient_usecase
-
-    def get_edit_ingredient_usecase(self) -> EditIngredientUseCase:
-        return self.edit_ingredient_usecase
-
-    def get_data_ingredient_by_id_usecase(self) -> GetIngredientByIDUseCase:
-        return self.get_data_ingredient_by_id_usecase
-
 
 ================================================================================
 Конец файла: Dependencies.py
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 2/100: fastapi_deps.py
+Файл 2/101: fastapi_deps.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\fastapi_deps.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -506,7 +484,16 @@ from src.features.ingredients.application.usecases.DeleteIngredientUseCase impor
 from src.features.ingredients.application.usecases.EditIngredientUseCase import EditIngredientUseCase
 from src.features.ingredients.application.usecases.GetIngredientByIdUseCase import GetIngredientByIDUseCase
 from src.features.ingredients.application.usecases.GetIngredientsUseCase import GetIngredientsUseCase
-
+from src.features.products.application.usecases.AddProductUseCase import AddProductUseCase
+from src.features.products.application.usecases.GetProductByIdUseCase import GetProductByIdUseCase
+from src.features.products.application.usecases.GetProductsDataForCatalogUseCase import GetProductsDataForCatalogUseCase
+from src.features.products.application.usecases.GetProductsUseCase import GetProductsUseCase
+from src.features.products.application.usecases.GetStockItemsUseCase import GetStockItemsUseCase
+from src.features.reports.application.usecases.GetTransactionsByFiltersUseCase import GetTransactionsByFiltersUseCase
+from src.features.reports.application.usecases.GetTransactionsInfoUseCase import GetTransactionsInfoUseCase
+from src.features.stock_info.application.usecases.LoadStockItemsUseCase import LoadStockItemsUseCase
+from src.features.transactions.application.usecases.AddTransactionUseCase import AddTransactionUseCase
+from src.features.transactions.application.usecases.GetWarehousesUseCase import GetWarehousesUseCase
 
 dependencies = Dependencies()
 
@@ -515,6 +502,10 @@ def get_add_branch_usecase() -> AddBranchUseCase:
 
 def get_branches_usecase() -> GetBranchesUseCase:
     return dependencies.get_branches_usecase
+
+def get_warehouses_usecase() -> GetWarehousesUseCase:
+    return dependencies.get_warehouses_usecase
+
 
 def get_add_ingredient_usecase() -> AddIngredientUseCase:
     return dependencies.add_ingredient_usecase
@@ -531,12 +522,41 @@ def get_edit_ingredient_usecase() -> EditIngredientUseCase:
 def get_data_ingredient_by_id_usecase() -> GetIngredientByIDUseCase:
     return dependencies.get_data_ingredient_by_id_usecase
 
+
+def get_add_product_usecase() -> AddProductUseCase:
+    return dependencies.add_product_usecase
+
+def get_products_usecase() -> GetProductsUseCase:
+    return dependencies.get_products_usecase
+
+def get_product_by_id_usecase() -> GetProductByIdUseCase:
+    return dependencies.get_product_by_id_usecase
+
+def get_stock_items_usecase() -> GetStockItemsUseCase:
+    return dependencies.get_stock_items_usecase
+
+def get_products_data_for_catalog_usecase() -> GetProductsDataForCatalogUseCase:
+    return dependencies.get_products_data_for_catalog_usecase
+
+def get_add_transaction_usecase() -> AddTransactionUseCase:
+    return dependencies.add_transaction_usecase
+
+def get_transactions_info_usecase() -> GetTransactionsInfoUseCase:
+    return dependencies.get_transactions_info_usecase
+
+def get_transactions_by_filters_usecase() -> GetTransactionsByFiltersUseCase:
+    return dependencies.get_transactions_by_filters_usecase
+
+
+def get_load_stock_items_usecase() -> LoadStockItemsUseCase:
+    return dependencies.load_stock_items_usecase
+
 ================================================================================
 Конец файла: fastapi_deps.py
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 3/100: main.py
+Файл 3/101: main.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\main.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -549,6 +569,9 @@ from fastapi import FastAPI
 
 from src.features.branches.presentation import BranchHandlers
 from src.features.ingredients.presentation import IngredientHandlers
+from src.features.products.presentation import ProductHandlers
+from src.features.stock_info.presentation import StockItemHandlers
+from src.features.transactions.presentation import TransactionHandlers
 
 os.environ['PROJECT_ROOT'] = str(Path(__file__).parent)
 
@@ -566,13 +589,16 @@ app = FastAPI(
 
 app.include_router(BranchHandlers.router)
 app.include_router(IngredientHandlers.router)
+app.include_router(ProductHandlers.router)
+app.include_router(TransactionHandlers.router)
+app.include_router(StockItemHandlers.router)
 
 ================================================================================
 Конец файла: main.py
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 4/100: migrations\env.py
+Файл 4/101: migrations\env.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\migrations\env.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -656,7 +682,7 @@ else:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 5/100: migrations\versions\06707b10289b_create_table.py
+Файл 5/101: migrations\versions\06707b10289b_create_table.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\migrations\versions\06707b10289b_create_table.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -757,55 +783,10 @@ def downgrade() -> None:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 6/100: src\features\_main_window\application\interfaces\IMainWindow.py
-Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\_main_window\application\interfaces\IMainWindow.py
-Категория: python
-────────────────────────────────────────────────────────────────────────────────
-from abc import ABC, abstractmethod
-
-
-class IMainWindow(ABC):
-    @property
-    @abstractmethod
-    def catalog_tab(self):
-        pass
-
-    @property
-    @abstractmethod
-    def transaction_tab(self):
-        pass
-
-    @property
-    @abstractmethod
-    def ingredients_tab(self):
-        pass
-
-    @property
-    @abstractmethod
-    def branches_tab(self):
-        pass
-
-    @property
-    @abstractmethod
-    def stock_tab(self):
-        pass
-
-    @property
-    @abstractmethod
-    def reports_tab(self):
-        pass
-
-
-================================================================================
-Конец файла: src\features\_main_window\application\interfaces\IMainWindow.py
-================================================================================
-
-────────────────────────────────────────────────────────────────────────────────
-Файл 7/100: src\features\branches\application\dtos\BranchCreateDTO.py
+Файл 6/101: src\features\branches\application\dtos\BranchCreateDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\branches\application\dtos\BranchCreateDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
- 
 
 from pydantic import BaseModel
 
@@ -820,7 +801,7 @@ class BranchCreateDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 8/100: src\features\branches\application\interfaces\IAddBranchDialog.py
+Файл 7/101: src\features\branches\application\interfaces\IAddBranchDialog.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\branches\application\interfaces\IAddBranchDialog.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -843,7 +824,7 @@ class IAddBranchDialog(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 9/100: src\features\branches\application\interfaces\IBranchesTab.py
+Файл 8/101: src\features\branches\application\interfaces\IBranchesTab.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\branches\application\interfaces\IBranchesTab.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -870,7 +851,7 @@ class IBranchesTab(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 10/100: src\features\branches\application\usecases\AddBranchUseCase.py
+Файл 9/101: src\features\branches\application\usecases\AddBranchUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\branches\application\usecases\AddBranchUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -913,7 +894,7 @@ class AddBranchUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 11/100: src\features\branches\application\usecases\GetBranchesUseCase.py
+Файл 10/101: src\features\branches\application\usecases\GetBranchesUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\branches\application\usecases\GetBranchesUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -943,7 +924,7 @@ class GetBranchesUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 12/100: src\features\branches\domain\entities\Branch.py
+Файл 11/101: src\features\branches\domain\entities\Branch.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\branches\domain\entities\Branch.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -964,7 +945,7 @@ class Branch(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 13/100: src\features\branches\infrastructure\models\BranchORM.py
+Файл 12/101: src\features\branches\infrastructure\models\BranchORM.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\branches\infrastructure\models\BranchORM.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -989,53 +970,66 @@ class BranchORM(Base):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 14/100: src\features\branches\presentation\BranchHandlers.py
+Файл 13/101: src\features\branches\presentation\BranchHandlers.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\branches\presentation\BranchHandlers.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
 from fastapi import APIRouter, Depends
 
+import fastapi_deps
 from src.features.branches.application.dtos.BranchCreateDTO import BranchCreateDTO
 from src.features.branches.application.usecases.AddBranchUseCase import AddBranchUseCase
-from src.features.branches.application.usecases.GetBranchesUseCase import GetBranchesUseCase
+from src.features.branches.application.usecases.GetBranchesUseCase import (
+    GetBranchesUseCase,
+)
+from src.features.transactions.application.usecases.GetWarehousesUseCase import GetWarehousesUseCase
 from src.shared.application.dtos.ProcessDTO import ProcessDTO
-import fastapi_deps
 
 router = APIRouter()
 
-@router.post("/branches/create", response_model=ProcessDTO)
-def add_branch(
-        branch_data: BranchCreateDTO,
-        usecase: AddBranchUseCase = Depends(fastapi_deps.get_add_branch_usecase),
+
+@router.post("/branches", response_model=ProcessDTO)
+def add(
+    branch_data: BranchCreateDTO,
+    usecase: AddBranchUseCase = Depends(fastapi_deps.get_add_branch_usecase),
 ):
     result = usecase.execute(branch_data)
     return result
 
-#@router.post("/branches.delete")
-#def delete_branch():
+
+# @router.post("/branches/delete")
+# def delete():
 #    return
 
-#@router.post("/branches/change_branch_by_id")
-#def change_branch_by_id():
+# @router.post("/branches/edit_by_id")
+# def edit_by_id():
 #    return result
 
-@router.get("/branches/get_all", response_model=ProcessDTO)
-def get_branches(usecase: GetBranchesUseCase = Depends(fastapi_deps.get_branches_usecase)):
+
+@router.get("/branches", response_model=ProcessDTO)
+def get_all(usecase: GetBranchesUseCase = Depends(fastapi_deps.get_branches_usecase)):
     result = usecase.execute()
     return result
 
-#@router.get("/branches/get_by_id")
-#def get_branch_by_id():
+
+# @router.get("/branches/get_by_id")
+# def get_by_id():
 #    return result
 
-
+@router.get("/branches/get_warehouses/{branch_id}", response_model=ProcessDTO)
+def get_warehouses(
+    branch_id: int,
+    usecase: GetWarehousesUseCase = Depends(fastapi_deps.get_warehouses_usecase),
+):
+    result = usecase.execute(branch_id)
+    return result
 
 ================================================================================
 Конец файла: src\features\branches\presentation\BranchHandlers.py
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 15/100: src\features\ingredients\application\dtos\IngredientCreateDTO.py
+Файл 14/101: src\features\ingredients\application\dtos\IngredientCreateDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\application\dtos\IngredientCreateDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1054,7 +1048,7 @@ class IngredientCreateDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 16/100: src\features\ingredients\application\interfaces\IAddIngredientDialog.py
+Файл 15/101: src\features\ingredients\application\interfaces\IAddIngredientDialog.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\application\interfaces\IAddIngredientDialog.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1087,7 +1081,7 @@ class IAddIngredientDialog(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 17/100: src\features\ingredients\application\interfaces\IIngredientsTab.py
+Файл 16/101: src\features\ingredients\application\interfaces\IIngredientsTab.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\application\interfaces\IIngredientsTab.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1110,7 +1104,7 @@ class IIngredientsTab(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 18/100: src\features\ingredients\application\interfaces\IManageIngredientsDialog.py
+Файл 17/101: src\features\ingredients\application\interfaces\IManageIngredientsDialog.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\application\interfaces\IManageIngredientsDialog.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1158,7 +1152,7 @@ class IManageIngredientsDialog(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 19/100: src\features\ingredients\application\usecases\AddIngredientUseCase.py
+Файл 18/101: src\features\ingredients\application\usecases\AddIngredientUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\application\usecases\AddIngredientUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1212,7 +1206,7 @@ class AddIngredientUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 20/100: src\features\ingredients\application\usecases\DeleteIngredientUseCase.py
+Файл 19/101: src\features\ingredients\application\usecases\DeleteIngredientUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\application\usecases\DeleteIngredientUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1259,7 +1253,7 @@ class DeleteIngredientUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 21/100: src\features\ingredients\application\usecases\EditIngredientUseCase.py
+Файл 20/101: src\features\ingredients\application\usecases\EditIngredientUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\application\usecases\EditIngredientUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1320,7 +1314,7 @@ class EditIngredientUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 22/100: src\features\ingredients\application\usecases\GetIngredientByIdUseCase.py
+Файл 21/101: src\features\ingredients\application\usecases\GetIngredientByIdUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\application\usecases\GetIngredientByIdUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1350,13 +1344,12 @@ class GetIngredientByIDUseCase:
             status=True, message="Ингредиент успешно найден!", data=ingredient
         )
 
-
 ================================================================================
 Конец файла: src\features\ingredients\application\usecases\GetIngredientByIdUseCase.py
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 23/100: src\features\ingredients\application\usecases\GetIngredientsUseCase.py
+Файл 22/101: src\features\ingredients\application\usecases\GetIngredientsUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\application\usecases\GetIngredientsUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1392,7 +1385,7 @@ class GetIngredientsUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 24/100: src\features\ingredients\domain\entities\Ingredient.py
+Файл 23/101: src\features\ingredients\domain\entities\Ingredient.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\domain\entities\Ingredient.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1416,7 +1409,7 @@ class Ingredient(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 25/100: src\features\ingredients\infrastructure\models\IngredientORM.py
+Файл 24/101: src\features\ingredients\infrastructure\models\IngredientORM.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\infrastructure\models\IngredientORM.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1444,57 +1437,82 @@ class IngredientORM(Base):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 26/100: src\features\ingredients\presentation\IngredientHandlers.py
+Файл 25/101: src\features\ingredients\presentation\IngredientHandlers.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\ingredients\presentation\IngredientHandlers.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
 from fastapi import APIRouter, Depends
 
-from src.features.ingredients.application.dtos.IngredientCreateDTO import IngredientCreateDTO
-from src.features.ingredients.application.usecases.AddIngredientUseCase import AddIngredientUseCase
-from src.features.ingredients.application.usecases.DeleteIngredientUseCase import DeleteIngredientUseCase
-from src.features.ingredients.application.usecases.GetIngredientByIdUseCase import GetIngredientByIDUseCase
-from src.features.ingredients.application.usecases.GetIngredientsUseCase import GetIngredientsUseCase
-from src.shared.application.dtos.ProcessDTO import ProcessDTO
 import fastapi_deps
+from src.features.ingredients.application.dtos.IngredientCreateDTO import (
+    IngredientCreateDTO,
+)
+from src.features.ingredients.application.usecases.AddIngredientUseCase import (
+    AddIngredientUseCase,
+)
+from src.features.ingredients.application.usecases.DeleteIngredientUseCase import (
+    DeleteIngredientUseCase,
+)
+from src.features.ingredients.application.usecases.GetIngredientByIdUseCase import (
+    GetIngredientByIDUseCase,
+)
+from src.features.ingredients.application.usecases.GetIngredientsUseCase import (
+    GetIngredientsUseCase,
+)
+from src.shared.application.dtos.ProcessDTO import ProcessDTO
 
 router = APIRouter()
 
-@router.post("/ingredients/create", response_model=ProcessDTO)
-def add_ingredient(
-        ingredient_data: IngredientCreateDTO,
-        usecase: AddIngredientUseCase = Depends(fastapi_deps.get_add_ingredient_usecase),
+
+@router.post("/ingredients", response_model=ProcessDTO)
+def add(
+    ingredient_data: IngredientCreateDTO,
+    usecase: AddIngredientUseCase = Depends(fastapi_deps.get_add_ingredient_usecase),
 ):
     result = usecase.execute(ingredient_data)
     return result
 
-@router.post("/ingredients/delete", response_model=ProcessDTO)
-def delete_ingredient(
-        id: int,
-        usecase: DeleteIngredientUseCase = Depends(fastapi_deps.get_delete_ingredient_usecase),
+
+@router.delete("/ingredients/{id}", response_model=ProcessDTO)
+def delete(
+    id: int,
+    usecase: DeleteIngredientUseCase = Depends(
+        fastapi_deps.get_delete_ingredient_usecase
+    ),
 ):
     result = usecase.execute(id)
     return result
 
-#@router.post("/ingredients/change_branch_by_id")
-#def change_branch_by_id():
-#    return result
 
-@router.get("/ingredients/get_all", response_model=ProcessDTO)
-def get_ingredients(
-        usecase: GetIngredientsUseCase = Depends(fastapi_deps.get_ingredients_usecase),
+@router.put("/ingredients/{id}")
+def edit_by_id(
+    id: int,
+    ingredient_data: IngredientCreateDTO,
+    usecase: DeleteIngredientUseCase = Depends(
+        fastapi_deps.get_edit_ingredient_usecase
+    ),
+):
+    result = usecase.execute(id, ingredient_data)
+    return result
+
+
+@router.get("/ingredients", response_model=ProcessDTO)
+def get_all(
+    usecase: GetIngredientsUseCase = Depends(fastapi_deps.get_ingredients_usecase),
 ):
     result = usecase.execute()
     return result
 
-@router.get("/ingredients/get_by_id", response_model=ProcessDTO)
-def get_ingredient_by_id(
-        id: int,
-        usecase: GetIngredientByIDUseCase = Depends(fastapi_deps.get_data_ingredient_by_id_usecase)
+
+@router.get("/ingredients/{id}", response_model=ProcessDTO)
+def get_by_id(
+    id: int,
+    usecase: GetIngredientByIDUseCase = Depends(
+        fastapi_deps.get_data_ingredient_by_id_usecase
+    ),
 ):
     result = usecase.execute(id)
     return result
-
 
 
 ================================================================================
@@ -1502,7 +1520,7 @@ def get_ingredient_by_id(
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 27/100: src\features\products\application\dtos\IngredientDisplayDTO.py
+Файл 26/101: src\features\products\application\dtos\IngredientDisplayDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\dtos\IngredientDisplayDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1521,7 +1539,7 @@ class IngredientDisplayDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 28/100: src\features\products\application\dtos\ProductCreateDTO.py
+Файл 27/101: src\features\products\application\dtos\ProductCreateDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\dtos\ProductCreateDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1544,7 +1562,7 @@ class ProductCreateDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 29/100: src\features\products\application\dtos\ProductDisplayDTO.py
+Файл 28/101: src\features\products\application\dtos\ProductDisplayDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\dtos\ProductDisplayDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1562,7 +1580,7 @@ class ProductDisplayDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 30/100: src\features\products\application\dtos\ProductIngredientDisplayDTO.py
+Файл 29/101: src\features\products\application\dtos\ProductIngredientDisplayDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\dtos\ProductIngredientDisplayDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1582,7 +1600,7 @@ class ProductIngredientDisplayDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 31/100: src\features\products\application\dtos\StockItemDisplayDTO.py
+Файл 30/101: src\features\products\application\dtos\StockItemDisplayDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\dtos\StockItemDisplayDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1600,7 +1618,7 @@ class StockItemDisplayDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 32/100: src\features\products\application\interfaces\IAddProductDialog.py
+Файл 31/101: src\features\products\application\interfaces\IAddProductDialog.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\interfaces\IAddProductDialog.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1641,7 +1659,7 @@ class IAddProductDialog(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 33/100: src\features\products\application\interfaces\ICatalogTab.py
+Файл 32/101: src\features\products\application\interfaces\ICatalogTab.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\interfaces\ICatalogTab.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1674,7 +1692,7 @@ class ICatalogTab(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 34/100: src\features\products\application\interfaces\IProductDetailsDialog.py
+Файл 33/101: src\features\products\application\interfaces\IProductDetailsDialog.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\interfaces\IProductDetailsDialog.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1704,7 +1722,7 @@ class IProductDetailsDialog(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 35/100: src\features\products\application\usecases\AddProductUseCase.py
+Файл 34/101: src\features\products\application\usecases\AddProductUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\usecases\AddProductUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1764,7 +1782,7 @@ class AddProductUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 36/100: src\features\products\application\usecases\GetProductByIdUseCase.py
+Файл 35/101: src\features\products\application\usecases\GetProductByIdUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\usecases\GetProductByIdUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1794,7 +1812,7 @@ class GetProductByIdUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 37/100: src\features\products\application\usecases\GetProductsDataForCatalogUseCase.py
+Файл 36/101: src\features\products\application\usecases\GetProductsDataForCatalogUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\usecases\GetProductsDataForCatalogUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1855,7 +1873,7 @@ class GetProductsDataForCatalogUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 38/100: src\features\products\application\usecases\GetProductsUseCase.py
+Файл 37/101: src\features\products\application\usecases\GetProductsUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\usecases\GetProductsUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1885,7 +1903,7 @@ class GetProductsUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 39/100: src\features\products\application\usecases\GetStockItemsUseCase.py
+Файл 38/101: src\features\products\application\usecases\GetStockItemsUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\application\usecases\GetStockItemsUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1940,7 +1958,7 @@ class GetStockItemsUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 40/100: src\features\products\domain\entities\Product.py
+Файл 39/101: src\features\products\domain\entities\Product.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\domain\entities\Product.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1966,7 +1984,7 @@ class Product(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 41/100: src\features\products\domain\value_objects\ProductIngredientVO.py
+Файл 40/101: src\features\products\domain\value_objects\ProductIngredientVO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\domain\value_objects\ProductIngredientVO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -1985,7 +2003,7 @@ class ProductIngredientVO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 42/100: src\features\products\infrastructure\models\ProductORM.py
+Файл 41/101: src\features\products\infrastructure\models\ProductORM.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\infrastructure\models\ProductORM.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2011,7 +2029,74 @@ class ProductORM(Base):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 43/100: src\features\reports\application\dtos\ReportTransactionDTO.py
+Файл 42/101: src\features\products\presentation\ProductHandlers.py
+Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\products\presentation\ProductHandlers.py
+Категория: python
+────────────────────────────────────────────────────────────────────────────────
+from fastapi import APIRouter, Depends
+
+import fastapi_deps
+from src.features.products.application.dtos.ProductCreateDTO import ProductCreateDTO
+from src.features.products.application.usecases.AddProductUseCase import (
+    AddProductUseCase,
+)
+from src.features.products.application.usecases.GetProductByIdUseCase import (
+    GetProductByIdUseCase,
+)
+from src.features.products.application.usecases.GetProductsDataForCatalogUseCase import GetProductsDataForCatalogUseCase
+from src.features.products.application.usecases.GetProductsUseCase import (
+    GetProductsUseCase,
+)
+from src.features.products.application.usecases.GetStockItemsUseCase import (
+    GetStockItemsUseCase,
+)
+from src.shared.application.dtos.ProcessDTO import ProcessDTO
+
+router = APIRouter()
+
+
+@router.post("/products", response_model=ProcessDTO)
+def add(
+    product_data: ProductCreateDTO,
+    usecase: AddProductUseCase = Depends(fastapi_deps.get_add_product_usecase),
+):
+    result = usecase.execute(product_data)
+    return result
+
+
+# @router.delete("/products/{id}", response_model=ProcessDTO)
+# def delete(
+#        id: int,
+#        usecase: DeleteIngredientUseCase =
+#        Depends(fastapi_deps.get_delete_ingredient_usecase),
+# ):
+#    result = usecase.execute(id)
+#    return result
+
+
+@router.put("/products/{id}", response_model=ProcessDTO)
+def edit_by_id(
+    id: int,
+    product_data: ProductCreateDTO,
+    usecase: GetProductByIdUseCase = Depends(fastapi_deps.get_product_by_id_usecase),
+):
+    result = usecase.execute(id, product_data)
+    return result
+
+
+@router.get("/products", response_model=ProcessDTO)
+def get_all(
+    usecase: GetProductsUseCase = Depends(fastapi_deps.get_products_usecase),
+):
+    result = usecase.execute()
+    return result
+
+================================================================================
+Конец файла: src\features\products\presentation\ProductHandlers.py
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+Файл 43/101: src\features\reports\application\dtos\ReportTransactionDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\reports\application\dtos\ReportTransactionDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2035,7 +2120,7 @@ class ReportTransactionDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 44/100: src\features\reports\application\dtos\TransactionFiltersDTO.py
+Файл 44/101: src\features\reports\application\dtos\TransactionFiltersDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\reports\application\dtos\TransactionFiltersDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2058,7 +2143,7 @@ class TransactionFiltersDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 45/100: src\features\reports\application\dtos\TransactionsInfoDTO.py
+Файл 45/101: src\features\reports\application\dtos\TransactionsInfoDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\reports\application\dtos\TransactionsInfoDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2080,7 +2165,7 @@ class TransactionsInfoDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 46/100: src\features\reports\application\interfaces\IReportsDialog.py
+Файл 46/101: src\features\reports\application\interfaces\IReportsDialog.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\reports\application\interfaces\IReportsDialog.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2121,7 +2206,7 @@ class IReportsDialog(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 47/100: src\features\reports\application\interfaces\IReportsTab.py
+Файл 47/101: src\features\reports\application\interfaces\IReportsTab.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\reports\application\interfaces\IReportsTab.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2144,7 +2229,7 @@ class IReportsTab(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 48/100: src\features\reports\application\usecases\GetTransactionsByFiltersUseCase.py
+Файл 48/101: src\features\reports\application\usecases\GetTransactionsByFiltersUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\reports\application\usecases\GetTransactionsByFiltersUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2211,7 +2296,7 @@ class GetTransactionsByFiltersUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 49/100: src\features\reports\application\usecases\GetTransactionsInfoUseCase.py
+Файл 49/101: src\features\reports\application\usecases\GetTransactionsInfoUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\reports\application\usecases\GetTransactionsInfoUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2231,9 +2316,7 @@ class GetTransactionsInfoUseCase:
 
     @usecase_func
     def execute(self) -> ProcessDTO:
-        transactions_info: TransactionsInfoDTO = (
-            self.transactions_repo.get_transactions_info()
-        )
+        transactions_info: TransactionsInfoDTO = self.transactions_repo.get_transactions_info()
 
         return ProcessDTO(
             status=True,
@@ -2247,7 +2330,7 @@ class GetTransactionsInfoUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 50/100: src\features\stock_info\application\DTOs\StockDisplayDTO.py
+Файл 50/101: src\features\stock_info\application\DTOs\StockDisplayDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\stock_info\application\DTOs\StockDisplayDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2265,7 +2348,7 @@ class StockDisplayDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 51/100: src\features\stock_info\application\interfaces\IStockDialog.py
+Файл 51/101: src\features\stock_info\application\interfaces\IStockDialog.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\stock_info\application\interfaces\IStockDialog.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2304,7 +2387,7 @@ class IStockDialog(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 52/100: src\features\stock_info\application\interfaces\IStockTab.py
+Файл 52/101: src\features\stock_info\application\interfaces\IStockTab.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\stock_info\application\interfaces\IStockTab.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2327,7 +2410,7 @@ class IStockTab(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 53/100: src\features\stock_info\application\usecases\LoadStockItemsUseCase.py
+Файл 53/101: src\features\stock_info\application\usecases\LoadStockItemsUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\stock_info\application\usecases\LoadStockItemsUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2391,7 +2474,7 @@ class LoadStockItemsUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 54/100: src\features\stock_info\domain\entities\StockItem.py
+Файл 54/101: src\features\stock_info\domain\entities\StockItem.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\stock_info\domain\entities\StockItem.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2414,7 +2497,7 @@ class StockItem(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 55/100: src\features\stock_info\infrastructure\models\StockItemORM.py
+Файл 55/101: src\features\stock_info\infrastructure\models\StockItemORM.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\stock_info\infrastructure\models\StockItemORM.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2449,7 +2532,46 @@ class StockItemORM(Base):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 56/100: src\features\transactions\application\dtos\TransactionDisplayDTO.py
+Файл 56/101: src\features\stock_info\presentation\StockItemHandlers.py
+Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\stock_info\presentation\StockItemHandlers.py
+Категория: python
+────────────────────────────────────────────────────────────────────────────────
+from fastapi import APIRouter, Depends
+
+import fastapi_deps
+from src.features.products.application.usecases.GetStockItemsUseCase import (
+    GetStockItemsUseCase,
+)
+from src.features.stock_info.application.usecases.LoadStockItemsUseCase import LoadStockItemsUseCase
+from src.shared.application.dtos.ProcessDTO import ProcessDTO
+
+router = APIRouter()
+
+
+@router.get("/stock_items?branch_id=1&warehouse_id=1", response_model=ProcessDTO)
+def get_items(
+    branch_id: int,
+    warehouse_id: int,
+    usecase: LoadStockItemsUseCase = Depends(fastapi_deps.get_load_stock_items_usecase),
+):
+    result = usecase.execute(branch_id, warehouse_id)
+    return result
+
+@router.get("/stock_items/{product_id}", response_model=ProcessDTO)
+def get_items_a(
+    product_id: int,
+    usecase: GetStockItemsUseCase = Depends(fastapi_deps.get_stock_items_usecase),
+):
+    result = usecase.execute(product_id)
+    return result
+
+
+================================================================================
+Конец файла: src\features\stock_info\presentation\StockItemHandlers.py
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+Файл 57/101: src\features\transactions\application\dtos\TransactionDisplayDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\transactions\application\dtos\TransactionDisplayDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2479,7 +2601,7 @@ class TransactionDisplayDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 57/100: src\features\transactions\application\interfaces\ITransactionItemsDialog.py
+Файл 58/101: src\features\transactions\application\interfaces\ITransactionItemsDialog.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\transactions\application\interfaces\ITransactionItemsDialog.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2518,7 +2640,7 @@ class ITransactionItemsDialog(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 58/100: src\features\transactions\application\interfaces\ITransactionTab.py
+Файл 59/101: src\features\transactions\application\interfaces\ITransactionTab.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\transactions\application\interfaces\ITransactionTab.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2561,7 +2683,7 @@ class ITransactionTab(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 59/100: src\features\transactions\application\usecases\AddTransactionUseCase.py
+Файл 60/101: src\features\transactions\application\usecases\AddTransactionUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\transactions\application\usecases\AddTransactionUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2709,7 +2831,7 @@ class AddTransactionUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 60/100: src\features\transactions\application\usecases\GetWarehousesUseCase.py
+Файл 61/101: src\features\transactions\application\usecases\GetWarehousesUseCase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\transactions\application\usecases\GetWarehousesUseCase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2756,7 +2878,7 @@ class GetWarehousesUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 61/100: src\features\transactions\application\value_objects\TransactionItem.py
+Файл 62/101: src\features\transactions\application\value_objects\TransactionItem.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\transactions\application\value_objects\TransactionItem.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2776,7 +2898,7 @@ class TransactionItem(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 62/100: src\features\transactions\domain\entities\Transaction.py
+Файл 63/101: src\features\transactions\domain\entities\Transaction.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\transactions\domain\entities\Transaction.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2809,7 +2931,7 @@ class Transaction(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 63/100: src\features\transactions\infrastructure\models\TransactionORM.py
+Файл 64/101: src\features\transactions\infrastructure\models\TransactionORM.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\transactions\infrastructure\models\TransactionORM.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2846,7 +2968,67 @@ class TransactionORM(Base):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 64/100: src\shared\application\dtos\ObjectDisplayDTO.py
+Файл 65/101: src\features\transactions\presentation\TransactionHandlers.py
+Полный путь: D:\Repositories\Python\SweetBase\Server\src\features\transactions\presentation\TransactionHandlers.py
+Категория: python
+────────────────────────────────────────────────────────────────────────────────
+from fastapi import APIRouter, Depends
+
+import fastapi_deps
+from src.features.products.application.dtos.ProductCreateDTO import ProductCreateDTO
+from src.features.products.application.usecases.AddProductUseCase import (
+    AddProductUseCase,
+)
+from src.features.products.application.usecases.GetProductByIdUseCase import (
+    GetProductByIdUseCase,
+)
+from src.features.products.application.usecases.GetProductsUseCase import (
+    GetProductsUseCase,
+)
+from src.features.products.application.usecases.GetStockItemsUseCase import (
+    GetStockItemsUseCase,
+)
+from src.features.reports.application.dtos.TransactionFiltersDTO import TransactionFiltersDTO
+from src.features.reports.application.usecases.GetTransactionsByFiltersUseCase import GetTransactionsByFiltersUseCase
+from src.features.reports.application.usecases.GetTransactionsInfoUseCase import GetTransactionsInfoUseCase
+from src.features.transactions.application.dtos.TransactionDisplayDTO import TransactionDisplayDTO
+from src.features.transactions.application.usecases.AddTransactionUseCase import AddTransactionUseCase
+from src.shared.application.dtos.ProcessDTO import ProcessDTO
+
+router = APIRouter()
+
+
+@router.post("/transactions", response_model=ProcessDTO)
+def add(
+    transactions_data: TransactionDisplayDTO,
+    usecase: AddTransactionUseCase = Depends(fastapi_deps.get_add_transaction_usecase),
+):
+    result = usecase.execute(transactions_data)
+    return result
+
+@router.get("/transactions/get_info", response_model=ProcessDTO)
+def get_info(
+        usecase: GetTransactionsInfoUseCase = Depends(fastapi_deps.get_transactions_info_usecase)
+):
+    result = usecase.execute()
+    return result
+
+@router.get("/transactions", response_model=ProcessDTO)
+def get(
+        filters_data: TransactionFiltersDTO,
+        usecase: GetTransactionsByFiltersUseCase = Depends(fastapi_deps.get_transactions_by_filters_usecase),
+):
+    result = usecase.execute(filters_data)
+    return result
+
+
+
+================================================================================
+Конец файла: src\features\transactions\presentation\TransactionHandlers.py
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+Файл 66/101: src\shared\application\dtos\ObjectDisplayDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\dtos\ObjectDisplayDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2863,7 +3045,7 @@ class ObjectDisplayDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 65/100: src\shared\application\dtos\ProcessDTO.py
+Файл 67/101: src\shared\application\dtos\ProcessDTO.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\dtos\ProcessDTO.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2884,37 +3066,7 @@ class ProcessDTO(BaseModel):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 66/100: src\shared\application\Interfaces\IABCWidget.py
-Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\Interfaces\IABCWidget.py
-Категория: python
-────────────────────────────────────────────────────────────────────────────────
-from abc import ABCMeta
-
-from PySide6.QtWidgets import QDialog, QMainWindow, QWidget
-
-
-class MetaQObjectABCMeta(type(QWidget), ABCMeta):
-    pass
-
-
-class IABCWidget(QWidget, metaclass=MetaQObjectABCMeta):
-    pass
-
-
-class IABCDialog(QDialog, metaclass=MetaQObjectABCMeta):
-    pass
-
-
-class IABCMainWindow(QMainWindow, metaclass=MetaQObjectABCMeta):
-    pass
-
-
-================================================================================
-Конец файла: src\shared\application\Interfaces\IABCWidget.py
-================================================================================
-
-────────────────────────────────────────────────────────────────────────────────
-Файл 67/100: src\shared\application\Interfaces\IBranchesRepository.py
+Файл 68/101: src\shared\application\Interfaces\IBranchesRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\Interfaces\IBranchesRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2954,7 +3106,7 @@ class IBranchesRepository(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 68/100: src\shared\application\Interfaces\IIngredientsRepository.py
+Файл 69/101: src\shared\application\Interfaces\IIngredientsRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\Interfaces\IIngredientsRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -2982,7 +3134,6 @@ class IIngredientsRepository(ABC):
         pass
 
     @abstractmethod
-    @abstractmethod
     def change_ingredient_by_id(self, new_ingredient: Ingredient, id: int):
         pass
 
@@ -3000,7 +3151,7 @@ class IIngredientsRepository(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 69/100: src\shared\application\Interfaces\IMessageService.py
+Файл 70/101: src\shared\application\Interfaces\IMessageService.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\Interfaces\IMessageService.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3026,7 +3177,7 @@ class IMessageService(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 70/100: src\shared\application\Interfaces\IProductsRepository.py
+Файл 71/101: src\shared\application\Interfaces\IProductsRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\Interfaces\IProductsRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3067,7 +3218,7 @@ class IProductsRepository(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 71/100: src\shared\application\Interfaces\IStockItemsRepository.py
+Файл 72/101: src\shared\application\Interfaces\IStockItemsRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\Interfaces\IStockItemsRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3119,7 +3270,7 @@ class IStockItemsRepository(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 72/100: src\shared\application\Interfaces\ITransactionsRepository.py
+Файл 73/101: src\shared\application\Interfaces\ITransactionsRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\Interfaces\ITransactionsRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3150,7 +3301,7 @@ class ITransactionsRepository(ABC):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 73/100: src\shared\application\usecases\Decorators\BaseUseCaseDecorator.py
+Файл 74/101: src\shared\application\usecases\Decorators\BaseUseCaseDecorator.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\application\usecases\Decorators\BaseUseCaseDecorator.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3183,7 +3334,7 @@ def usecase_func(func: Callable[..., T]) -> Callable[..., T]:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 74/100: src\shared\infrastructure\Base.py
+Файл 75/101: src\shared\infrastructure\Base.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\Base.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3197,7 +3348,7 @@ Base = declarative_base()
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 75/100: src\shared\infrastructure\Database.py
+Файл 76/101: src\shared\infrastructure\Database.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\Database.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3235,7 +3386,7 @@ class Database:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 76/100: src\shared\infrastructure\LoggerController.py
+Файл 77/101: src\shared\infrastructure\LoggerController.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\LoggerController.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3267,7 +3418,7 @@ class LoggerController:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 77/100: src\shared\infrastructure\models\all_models.py
+Файл 78/101: src\shared\infrastructure\models\all_models.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\models\all_models.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3279,7 +3430,7 @@ class LoggerController:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 78/100: src\shared\infrastructure\repositories\BranchesRepository.py
+Файл 79/101: src\shared\infrastructure\repositories\BranchesRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\repositories\BranchesRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3340,7 +3491,7 @@ class BranchesRepository(IBranchesRepository):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 79/100: src\shared\infrastructure\repositories\Decorators\RepositoryDecorator.py
+Файл 80/101: src\shared\infrastructure\repositories\Decorators\RepositoryDecorator.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\repositories\Decorators\RepositoryDecorator.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3372,7 +3523,7 @@ def repo_func(func: Callable[..., T]) -> Callable[..., T]:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 80/100: src\shared\infrastructure\repositories\IngredientsRepository.py
+Файл 81/101: src\shared\infrastructure\repositories\IngredientsRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\repositories\IngredientsRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3445,7 +3596,7 @@ class IngredientsRepository(IIngredientsRepository):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 81/100: src\shared\infrastructure\repositories\ProductsRepository.py
+Файл 82/101: src\shared\infrastructure\repositories\ProductsRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\repositories\ProductsRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3513,7 +3664,7 @@ class ProductsRepository(IProductsRepository):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 82/100: src\shared\infrastructure\repositories\StockItemsRepository.py
+Файл 83/101: src\shared\infrastructure\repositories\StockItemsRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\repositories\StockItemsRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3663,7 +3814,7 @@ class StockItemsRepository(IStockItemsRepository):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 83/100: src\shared\infrastructure\repositories\TransactionsRepository.py
+Файл 84/101: src\shared\infrastructure\repositories\TransactionsRepository.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\shared\infrastructure\repositories\TransactionsRepository.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3701,12 +3852,12 @@ class TransactionsRepository(ITransactionsRepository):
     def get_transactions_info(self, session=None) -> TransactionsInfoDTO:
         in_count = (
             session.query(TransactionORM)
-            .filter(TransactionORM.is_arrival is True)
+            .filter(TransactionORM.is_arrival == True)
             .count()
         )
         out_count = (
             session.query(TransactionORM)
-            .filter(TransactionORM.is_arrival is False)
+            .filter(TransactionORM.is_arrival == False)
             .count()
         )
 
@@ -3756,7 +3907,7 @@ class TransactionsRepository(ITransactionsRepository):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 84/100: src\tests\conftest.py
+Файл 85/101: src\tests\conftest.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\conftest.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3774,16 +3925,6 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.shared.infrastructure.Base import Base
 from src.shared.infrastructure.Database import Database
-
-
-@pytest.fixture(scope="session")
-def qapp():
-    from PySide6.QtWidgets import QApplication
-
-    app = QApplication.instance()
-    if app is None:
-        app = QApplication(sys.argv)
-    yield app
 
 
 @pytest.fixture
@@ -3805,7 +3946,7 @@ def temp_db():
 
 
 @pytest.fixture
-def dependencies(temp_db, qapp):  # 👈 qapp нужен для Qt
+def dependencies(temp_db):
     from Dependencies import Dependencies
 
     original_env = os.environ.get("PROJECT_ROOT")
@@ -3829,20 +3970,13 @@ def dependencies(temp_db, qapp):  # 👈 qapp нужен для Qt
         del os.environ["PROJECT_ROOT"]
 
 
-@pytest.fixture
-def main_window(qapp, dependencies):
-    window = dependencies.main_window
-    window.show()
-    yield window
-    window.close()
-
 
 ================================================================================
 Конец файла: src\tests\conftest.py
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 85/100: src\tests\integration\branches\test_add_branch_usecase.py
+Файл 86/101: src\tests\integration\branches\test_add_branch_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\branches\test_add_branch_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3897,7 +4031,7 @@ class TestAddBranchUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 86/100: src\tests\integration\conftest.py
+Файл 87/101: src\tests\integration\conftest.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\conftest.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -3920,7 +4054,7 @@ from src.features.transactions.domain.entities.Transaction import Transaction
 
 
 @pytest.fixture
-def create_branches(dependencies: Dependencies):
+def create_branches(dependencies):
     def _create(count: int) -> list[int]:
         created_ids = []
         for i in range(count):
@@ -3933,7 +4067,7 @@ def create_branches(dependencies: Dependencies):
 
 
 @pytest.fixture
-def create_ingredients(dependencies: Dependencies):
+def create_ingredients(dependencies):
     def _create(count: int) -> bool:
         for i in range(count):
             ingredient = Ingredient(
@@ -3950,7 +4084,7 @@ def create_ingredients(dependencies: Dependencies):
 
 
 @pytest.fixture
-def create_products(dependencies: Dependencies, create_ingredients):
+def create_products(dependencies, create_ingredients):
     def _create(count: int) -> bool:
         create_ingredients(3)
         for i in range(count):
@@ -3970,7 +4104,7 @@ def create_products(dependencies: Dependencies, create_ingredients):
 
 
 @pytest.fixture
-def setup_initial_stock(dependencies: Dependencies, create_products, create_branches):
+def setup_initial_stock(dependencies, create_products, create_branches):
     def _create(count: int) -> bool:
         create_products(count)
         create_branches(1)
@@ -3984,7 +4118,7 @@ def setup_initial_stock(dependencies: Dependencies, create_products, create_bran
 
 
 @pytest.fixture
-def create_transaction(dependencies: Dependencies, setup_initial_stock):
+def create_transaction(dependencies, setup_initial_stock):
     def _create(
         is_arrival: bool = True,
         branch_id: int = 1,
@@ -4010,6 +4144,7 @@ def create_transaction(dependencies: Dependencies, setup_initial_stock):
             user_note=user_note,
         )
         dependencies.transactions_repo.log_transaction(transaction)
+
         return True
 
     return _create
@@ -4020,7 +4155,7 @@ def create_transaction(dependencies: Dependencies, setup_initial_stock):
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 87/100: src\tests\integration\ingredients\edit_ingredient_usecase.py
+Файл 88/101: src\tests\integration\ingredients\edit_ingredient_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\ingredients\edit_ingredient_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4093,7 +4228,7 @@ class TestEditIngredientUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 88/100: src\tests\integration\ingredients\test_add_ingredient_usecase.py
+Файл 89/101: src\tests\integration\ingredients\test_add_ingredient_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\ingredients\test_add_ingredient_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4182,7 +4317,7 @@ class TestAddIngredientUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 89/100: src\tests\integration\ingredients\test_delete_ingredients_usecase.py
+Файл 90/101: src\tests\integration\ingredients\test_delete_ingredients_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\ingredients\test_delete_ingredients_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4228,7 +4363,7 @@ class TestDeleteIngredientUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 90/100: src\tests\integration\ingredients\test_get_ingredient_by_id_usecase.py
+Файл 91/101: src\tests\integration\ingredients\test_get_ingredient_by_id_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\ingredients\test_get_ingredient_by_id_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4272,7 +4407,7 @@ class TestGetIngredientByIDUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 91/100: src\tests\integration\products\test_add_product_usecase.py
+Файл 92/101: src\tests\integration\products\test_add_product_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\products\test_add_product_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4357,7 +4492,7 @@ class TestAddProductUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 92/100: src\tests\integration\products\test_get_product_by_id_usecase.py
+Файл 93/101: src\tests\integration\products\test_get_product_by_id_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\products\test_get_product_by_id_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4396,7 +4531,7 @@ class TestGetProductByIDUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 93/100: src\tests\integration\products\test_get_products_data_for_catalog_usecase.py
+Файл 94/101: src\tests\integration\products\test_get_products_data_for_catalog_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\products\test_get_products_data_for_catalog_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4438,7 +4573,7 @@ class TestGetProductsDataForCatalogUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 94/100: src\tests\integration\products\test_get_stock_items_usecase.py
+Файл 95/101: src\tests\integration\products\test_get_stock_items_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\products\test_get_stock_items_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4483,7 +4618,7 @@ class TestGetStockItemsUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 95/100: src\tests\integration\reports\test_get_transactions_by_filters_usecase.py
+Файл 96/101: src\tests\integration\reports\test_get_transactions_by_filters_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\reports\test_get_transactions_by_filters_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4494,7 +4629,7 @@ class TestGetStockItemsUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 96/100: src\tests\integration\reports\test_get_transactions_info_usecase.py
+Файл 97/101: src\tests\integration\reports\test_get_transactions_info_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\reports\test_get_transactions_info_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4524,17 +4659,15 @@ class TestGetTransactionsInfoUseCase:
 
         result = usecase.execute()
 
-        print(result.data.in_count)
         is_transactions_loaded = result.data.total_transactions > 0
         assert is_transactions_loaded == should_have_transactions
-
 
 ================================================================================
 Конец файла: src\tests\integration\reports\test_get_transactions_info_usecase.py
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 97/100: src\tests\integration\stock_items\test_load_stock_items_usecase.py
+Файл 98/101: src\tests\integration\stock_items\test_load_stock_items_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\stock_items\test_load_stock_items_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4589,7 +4722,7 @@ class TestLoadStockItemsUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 98/100: src\tests\integration\transactions\test_add_transaction_usecase.py
+Файл 99/101: src\tests\integration\transactions\test_add_transaction_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\transactions\test_add_transaction_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4795,7 +4928,7 @@ class TestAddTransactionUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 99/100: src\tests\integration\transactions\test_get_warehouses_usecase.py
+Файл 100/101: src\tests\integration\transactions\test_get_warehouses_usecase.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\src\tests\integration\transactions\test_get_warehouses_usecase.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -4847,7 +4980,7 @@ class TestGetWarehousesUseCase:
 ================================================================================
 
 ────────────────────────────────────────────────────────────────────────────────
-Файл 100/100: tech\scripts\ProjectReader.py
+Файл 101/101: tech\scripts\ProjectReader.py
 Полный путь: D:\Repositories\Python\SweetBase\Server\tech\scripts\ProjectReader.py
 Категория: python
 ────────────────────────────────────────────────────────────────────────────────
@@ -5090,8 +5223,10 @@ pause
 Полный путь: D:\Repositories\Python\SweetBase\Server\tech\scripts\starter.bat
 Категория: scripts
 ────────────────────────────────────────────────────────────────────────────────
+@echo off
 cd /d D:\Repositories\Python\SweetBase\Server
 uvicorn main:app --reload --port 8000
+pause
 
 ================================================================================
 Конец последнего файла в категории: tech\scripts\starter.bat

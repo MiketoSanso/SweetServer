@@ -8,12 +8,8 @@ from src.features.products.application.usecases.AddProductUseCase import (
 from src.features.products.application.usecases.GetProductByIdUseCase import (
     GetProductByIdUseCase,
 )
-from src.features.products.application.usecases.GetProductsDataForCatalogUseCase import GetProductsDataForCatalogUseCase
 from src.features.products.application.usecases.GetProductsUseCase import (
     GetProductsUseCase,
-)
-from src.features.products.application.usecases.GetStockItemsUseCase import (
-    GetStockItemsUseCase,
 )
 from src.shared.application.dtos.ProcessDTO import ProcessDTO
 
@@ -54,21 +50,4 @@ def get_all(
     usecase: GetProductsUseCase = Depends(fastapi_deps.get_products_usecase),
 ):
     result = usecase.execute()
-    return result
-
-
-@router.get("/products/stock_items/{product_id}", response_model=ProcessDTO)
-def get_stock_items(
-    product_id: int,
-    usecase: GetStockItemsUseCase = Depends(fastapi_deps.get_stock_items_usecase),
-):
-    result = usecase.execute(product_id)
-    return result
-
-@router.get("/products/stock_items/{product_id}", response_model=ProcessDTO)
-def get_stock_items(
-    product_id: int,
-    usecase: GetProductsDataForCatalogUseCase = Depends(fastapi_deps.get_products_data_for_catalog_usecase),
-):
-    result = usecase.execute(product_id)
     return result

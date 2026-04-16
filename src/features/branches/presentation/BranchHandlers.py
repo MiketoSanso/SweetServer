@@ -6,6 +6,9 @@ from src.features.branches.application.usecases.AddBranchUseCase import AddBranc
 from src.features.branches.application.usecases.GetBranchesUseCase import (
     GetBranchesUseCase,
 )
+from src.features.transactions.application.usecases.GetWarehousesUseCase import (
+    GetWarehousesUseCase,
+)
 from src.shared.application.dtos.ProcessDTO import ProcessDTO
 
 router = APIRouter()
@@ -38,3 +41,12 @@ def get_all(usecase: GetBranchesUseCase = Depends(fastapi_deps.get_branches_usec
 # @router.get("/branches/get_by_id")
 # def get_by_id():
 #    return result
+
+
+@router.get("/branches/get_warehouses/{branch_id}", response_model=ProcessDTO)
+def get_warehouses(
+    branch_id: int,
+    usecase: GetWarehousesUseCase = Depends(fastapi_deps.get_warehouses_usecase),
+):
+    result = usecase.execute(branch_id)
+    return result
